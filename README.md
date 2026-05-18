@@ -1,7 +1,7 @@
 # Bitgesell Wallet
 
 ## About
-[Bitgesell](https://bitgesell.ca) Wallet - official сross-platform thin HD wallet for BGL cryptocurrency.
+[Bitgesell](https://bitgesell.ca) Wallet - official cross-platform thin HD wallet for BGL cryptocurrency.
 
 This is a modern serverless thin HD wallet.
 All work between the app and the blockchain (Node) conducts directly!
@@ -38,7 +38,7 @@ It also has a desktop version (desktop-app) for Linux, macOS, Windows and a mobi
 ------------
 
 ## Technical advantages
-- Use Bitgesell JavaScript library [“jsbgl”](https://github.com/bitaps-com/jsbgl).
+- Use Bitgesell JavaScript library [jsbgl](https://github.com/bitaps-com/jsbgl).
 - It is written without using JS frontend frameworks (React, Vue.JS, etc.), which is why it has a very simple and clear codebase and code architecture.
 - Not used by third-party API. Used only [Node RPC](https://rpc.bglwallet.io) and [Explorer API](https://bgl.bitaps.com).
 
