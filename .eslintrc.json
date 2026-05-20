@@ -7,6 +7,7 @@
     "no-unused-vars": 0,
     "no-tabs": 0,
     "one-var": 0,
+    "linebreak-style": 0,
     "brace-style": ["error", "stroustrup", { "allowSingleLine": true }],
     "max-len": 0,
     "no-multiple-empty-lines": ["error", { "max": 1, "maxBOF": 1 }],
