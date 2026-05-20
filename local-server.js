@@ -20,6 +20,10 @@ if (process.env.DIST_FOLDER) workDir = `/${process.env.DIST_FOLDER}/`;
 const express = require('express');
 const app = express();
 const fs = require('fs');
+const packageConfig = require('./package.json').config || {};
+
+process.env.IP = process.env.IP || packageConfig.IP;
+process.env.PORT = process.env.PORT || packageConfig.PORT;
 
 if ( ! process.env.IP || ! process.env.PORT) {
 	console.error('Need to specify IP and PORT environments (example: IP=192.168.23.42 PORT=80 node local-server.js) !');
