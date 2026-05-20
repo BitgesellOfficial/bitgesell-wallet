@@ -46,6 +46,12 @@ const formHandler = ($formName, callback) => {
 	});
 };
 
+const escapeHtml = (value) => {
+	const $text = document.createElement('textarea');
+	$text.textContent = value == null ? '' : String(value);
+	return $text.innerHTML;
+};
+
 const dataTableParams = {
 	processing: true,
 	renderer: 'bootstrap',
