@@ -219,9 +219,10 @@ const send = () => {
 			}
 		});
 	}, fetchParams, (responseJson) => {
+		const errorMessage = responseJson.error && responseJson.error.message ? responseJson.error.message : 'Unknown RPC error';
 		return {
 			title: 'Error in creating a transaction!',
-			message: `<p class="text-danger">${responseJson.error.message}</p>Change the parameters and try again!`,
+			html: `<p class="text-danger">${escapeHtml(errorMessage)}</p>Change the parameters and try again!`,
 		};
 	}, () => {
 		$send.querySelector('fieldset').removeAttribute('disabled');

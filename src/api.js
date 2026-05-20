@@ -11,12 +11,16 @@ const fetchQuery = (url, callback, fetchParams = null, errorFunc = null, callbac
 					let errorObj = {};
 					if (errorFunc) errorObj = errorFunc(responseJson);
 					if ( ! errorObj.title) errorObj.title = `Error in response HTTP query to: <a target="_blank" href="${url}">${url}</a>`;
-					if ( ! errorObj.message) errorObj.message = responseJson.error ? responseJson.error : responseJson.message;
+					if ( ! errorObj.message) {
+						const responseError = responseJson.error ? responseJson.error : responseJson.message;
+						errorObj.message = responseError && responseError.message ? responseError.message : responseError;
+					}
+					if ( ! errorObj.html) errorObj.html = escapeHtml(errorObj.message);
 					const swalParams = {
 						showCloseButton: true,
 						icon: 'error',
 						title: errorObj.title,
-						html: errorObj.message,
+						html: errorObj.html,
 						customClass: {
 							cancelButton: 'btn btn-danger btn-lg',
 						},
@@ -28,12 +32,14 @@ const fetchQuery = (url, callback, fetchParams = null, errorFunc = null, callbac
 				}
 			})
 			.catch((error) => {
-				if (error == 'TypeError: Failed to fetch') error += '<br><br>Maybe it is CORS! Check please <a class="btn btn-sm btn-info" target="_blank" href="https://github.com/epexa/bitgesell-wallet-dist/blob/master/CORS.md#cors">manual here.</a>';
+				if (callbackAlways) callbackAlways();
+				let corsHelp = '';
+				if (error == 'TypeError: Failed to fetch') corsHelp = '<br><br>Maybe it is CORS! Check please <a class="btn btn-sm btn-info" target="_blank" href="https://github.com/epexa/bitgesell-wallet-dist/blob/master/CORS.md#cors">manual here.</a>';
 				Swal.fire({
 					showCloseButton: true,
 					icon: 'error',
 					title: `Error on HTTP query to: <a target="_blank" href="${url}">${url}</a>`,
-					html: `<p class="text-danger">${error}</p>`,
+					html: `<p class="text-danger">${escapeHtml(error)}</p>${corsHelp}`,
 					customClass: {
 						cancelButton: 'btn btn-danger btn-lg',
 					},
