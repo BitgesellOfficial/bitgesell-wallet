@@ -1,14 +1,19 @@
 #!/bin/bash
 
-npm test &&
-
 # DIST_FOLDER=$(node --eval="process.stdout.write(require('./package.json').config.DIST_FOLDER)")
 # DIST_FOLDER=$npm_package_config_DIST_FOLDER
 DIST_FOLDER=$1
 
-mkdir -p $DIST_FOLDER &&
+if [ -z "$DIST_FOLDER" ]; then
+	echo "Usage: $0 <dist-folder>" >&2
+	exit 1
+fi
 
-cp -r public/* $DIST_FOLDER/ &&
+npm test &&
+
+mkdir -p "$DIST_FOLDER" &&
+
+cp -r public/* "$DIST_FOLDER"/ &&
 
 babel \
 src/utils.js \
@@ -24,7 +29,7 @@ src/new-address/new-address.js \
 src/transactions/transactions.js \
 src/dashboard/dashboard.js \
 src/send/send.js \
--o $DIST_FOLDER/app.js &&
+-o "$DIST_FOLDER/app.js" &&
 
 uglifyjs \
 lib/1-jquery.slim.min.js \
@@ -38,10 +43,10 @@ lib/qrcode.js \
 lib/satoshi-bitcoin.js \
 lib/aes4js.min.js \
 lib/dayjs.min.js \
-$DIST_FOLDER/app.js \
--c drop_console=true,toplevel=true -m toplevel=true -o $DIST_FOLDER/app.min.js &&
+"$DIST_FOLDER/app.js" \
+-c drop_console=true,toplevel=true -m toplevel=true -o "$DIST_FOLDER/app.min.js" &&
 
-rm $DIST_FOLDER/app.js &&
+rm "$DIST_FOLDER/app.js" &&
 
 html-minifier --collapse-whitespace --remove-comments \
 src/header.html \
@@ -57,7 +62,7 @@ src/create-wallet/create-wallet.html \
 src/restore/restore.html \
 src/set-password/set-password.html \
 src/login/login.html \
--o $DIST_FOLDER/index.html &&
+-o "$DIST_FOLDER/index.html" &&
 
 cleancss \
 lib/sweetalert2.min.css \
@@ -65,4 +70,4 @@ lib/dataTables.bootstrap4.min.css \
 lib/responsive.bootstrap4.min.css \
 lib/icomoon.css \
 src/custom.css \
--o $DIST_FOLDER/custom.min.css --skip-rebase
+-o "$DIST_FOLDER/custom.min.css" --skip-rebase
