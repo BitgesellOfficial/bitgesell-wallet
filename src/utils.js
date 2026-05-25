@@ -46,6 +46,15 @@ const formHandler = ($formName, callback) => {
 	});
 };
 
+const escapeHtml = (value) => {
+	return String(value)
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;')
+			.replace(/'/g, '&#39;');
+};
+
 const dataTableParams = {
 	processing: true,
 	renderer: 'bootstrap',

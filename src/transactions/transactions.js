@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			columns: [
 				{ data: 'id', className: 'dtr-control', render: (row, display, column) => {
 					let $html = '<div class="d-flex align-items-baseline">';
-					$html += `<div class="flex-fill">${column.id}</div>`;
+					$html += `<div class="flex-fill">${escapeHtml(column.id)}</div>`;
 					if (column.confirmations === '-') $html += `
 						<div class="flex-fill">
 							<div class="spinner-border spinner-border-sm" role="status">
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 					return $html;
 				} },
 				{ data: 'timestamp', render: dateTimeFormat },
-				{ data: 'tx_id', render: (data) => { return `<input type="text" class="form-control-plaintext form-control-sm" value="${data}" readonly="">`; }, width: '30%', class: 'text-center desktop' },
+				{ data: 'tx_id', render: (data) => { return `<input type="text" class="form-control-plaintext form-control-sm" value="${escapeHtml(data)}" readonly="">`; }, width: '30%', class: 'text-center desktop' },
 				{ data: 'amount', render: (data) => {
 					let className = 'danger';
 					let text = 'Sended';
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				{ data: 'coinbase', className: 'none', render: (data) => { return data ? 'Yes' : 'No'; } },
 				{ data: 'tx_id', render: (data) => {
 					let btns = '';
-					btns += `<a class="btn btn-warning btn-sm mr-1" target="_blank" href="https://bgl.bitaps.com/${data}"><i class="icon icon-svg mr-1"></i>Explorer</a>`;
+					btns += `<a class="btn btn-warning btn-sm mr-1" target="_blank" href="https://bgl.bitaps.com/${encodeURIComponent(data)}"><i class="icon icon-svg mr-1"></i>Explorer</a>`;
 					return btns;
 				}, class: 'text-right desktop' },
 			],
