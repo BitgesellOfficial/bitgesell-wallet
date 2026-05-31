@@ -1,3 +1,9 @@
+window.getTransactionsAddressFromHash = (hash) => {
+	const prefix = '#transactions/';
+	if ( ! hash || ! hash.startsWith(prefix)) return '';
+	return hash.substring(prefix.length).replace(/#reload$/, '');
+};
+
 document.addEventListener('DOMContentLoaded', () => {
 
 	initHtmlElements(
@@ -64,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	window.transactionsTableDraw = () => {
 		transactionsTable.clear();
 		transactionsTable.draw(false);
-		const address = window.location.hash.substr(14, 43);
+		const address = getTransactionsAddressFromHash(window.location.hash);
 		if (address) {
 			let countAddresses = 0;
 			const transactionsData = [];
@@ -93,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
 					transactionsTable.rows.add(transactionsData);
 					transactionsTable.draw(false);
 
-					const isReload = window.location.hash.substr(-6) === 'reload' ? true : false;
+					const isReload = window.location.hash.endsWith('#reload') ? true : false;
 					if (apiAddressUnconfirmedInfo.list.length > 0) {
 						setTimeout(() => {
 							if ( ! isReload) transactionsTableDraw();
@@ -111,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
 window.navigateTransactions = () => {
 	hide($welcome, $dashboard, $newAddress, $send, $myAddresses, $setPassword, $mobileMenu);
 	show($main, $transactions);
-	const address = window.location.hash.substring(14);
+	const address = getTransactionsAddressFromHash(window.location.hash);
 	if (address) transactionsTableDraw();
 	else window.location.hash = locationDefault;
 };
