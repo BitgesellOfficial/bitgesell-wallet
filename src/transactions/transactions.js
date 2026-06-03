@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	window.transactionsTableDraw = () => {
 		transactionsTable.clear();
 		transactionsTable.draw(false);
-		const address = getTransactionsAddressFromHash(window.location.hash);
+		const address = window.getTransactionsAddressFromHash(window.location.hash);
 		if (address) {
 			let countAddresses = 0;
 			const transactionsData = [];
@@ -102,11 +102,11 @@ document.addEventListener('DOMContentLoaded', () => {
 					const isReload = window.location.hash.endsWith('#reload') ? true : false;
 					if (apiAddressUnconfirmedInfo.list.length > 0) {
 						setTimeout(() => {
-							if ( ! isReload) transactionsTableDraw();
+							if ( ! isReload) window.transactionsTableDraw();
 							else window.location.hash = `transactions/${address}`;
 						}, 60000);
 					}
-					else if (isReload) setTimeout(() => transactionsTableDraw(), 3000);
+					else if (isReload) setTimeout(() => window.transactionsTableDraw(), 3000);
 				});
 			});
 		}
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
 window.navigateTransactions = () => {
 	hide($welcome, $dashboard, $newAddress, $send, $myAddresses, $setPassword, $mobileMenu);
 	show($main, $transactions);
-	const address = getTransactionsAddressFromHash(window.location.hash);
-	if (address) transactionsTableDraw();
+	const address = window.getTransactionsAddressFromHash(window.location.hash);
+	if (address) window.transactionsTableDraw();
 	else window.location.hash = locationDefault;
 };
