@@ -3,11 +3,11 @@
   "version": "0.9.5",
   "description": "Bitgesell Wallet JS",
   "homepage": "https://app.bglwallet.io",
-  "bugs": "https://github.com/epexa/bitgesell-wallet/issues",
+  "bugs": "https://github.com/BitgesellOfficial/bitgesell-wallet/issues",
   "license": "Proprietary",
   "author": "epexa",
   "main": "local-server.js",
-  "repository": "epexa/bitgesell-wallet",
+  "repository": "BitgesellOfficial/bitgesell-wallet",
   "config": {
     "IP": "127.0.0.1",
     "PORT": "80",

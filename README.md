@@ -38,7 +38,7 @@ It also has a desktop version (desktop-app) for Linux, macOS, Windows and a mobi
 ------------
 
 ## Technical advantages
-- Use Bitgesell JavaScript library [“jsbgl”](https://github.com/bitaps-com/jsbgl).
+- Use Bitgesell JavaScript library [“jsbgl”](https://github.com/BitgesellOfficial/jsbgl).
 - It is written without using JS frontend frameworks (React, Vue.JS, etc.), which is why it has a very simple and clear codebase and code architecture.
 - Not used by third-party API. Used only [Node RPC](https://rpc.bglwallet.io) and [Explorer API](https://bgl.bitaps.com).
 
@@ -90,7 +90,7 @@ It also has a desktop version (desktop-app) for Linux, macOS, Windows and a mobi
 ## This project uses JavaScript libraries
 | Name | GitHub | jsDelivr | Version |
 |------|--------|----------|---------|
-| jsbgl | [GitHub](https://github.com/bitaps-com/jsbgl) | [jsDelivr](https://www.jsdelivr.com/package/npm/jsbgl?path=dist) | 1.0.17
+| jsbgl | [GitHub](https://github.com/BitgesellOfficial/jsbgl) | [jsDelivr](https://www.jsdelivr.com/package/npm/jsbgl?path=dist) | 1.0.17
 | aes4js | [GitHub](https://github.com/rndme/aes4js) | [jsDelivr](https://www.jsdelivr.com/package/npm/aes4js) | 1.0.0
 | satoshi-bitcoin | [GitHub](https://github.com/dawsbot/satoshi-bitcoin) | [jsDelivr](https://www.jsdelivr.com/package/npm/satoshi-bitcoin) | 1.0.4
 | Bootswatch | [GitHub](https://github.com/thomaspark/bootswatch) | [jsDelivr](https://www.jsdelivr.com/package/npm/bootswatch?path=dist%2Fflatly) | 4.5.3 |
