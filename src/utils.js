@@ -62,6 +62,19 @@ const dataTableParams = {
 	stateSave: true,
 };
 
+// CoinGecko can omit the 24-hour change or return an incomplete quote.
+// Never show a fabricated zero USD value when the current rate is unavailable.
+const parseCoinPrice = (data) => {
+	const quote = data && data.bitgesell;
+	if ( ! quote || typeof quote.usd !== 'number' ||
+			!Number.isFinite(quote.usd) || quote.usd <= 0) return null;
+	return {
+		price: quote.usd,
+		change: typeof quote.usd_24h_change === 'number' &&
+			Number.isFinite(quote.usd_24h_change) ? quote.usd_24h_change : null,
+	};
+};
+
 const dateTimeFormat = (timestamp) => {
 	return dayjs(timestamp * 1000).format('YYYY-MM-DD HH:mm:ss');
 };

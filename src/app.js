@@ -8,8 +8,8 @@ let storage = { // eslint-disable-line prefer-const
 };
 
 const coinPrice = {
-	price: 0,
-	change: 0,
+	price: null,
+	change: null,
 };
 
 const getBalanceSum = () => {
@@ -132,8 +132,10 @@ document.addEventListener('DOMContentLoaded', () => {
 	};
 
 	getCoinInfo((coinInfo) => {
-		coinPrice.price = coinInfo.bitgesell.usd;
-		coinPrice.change = coinInfo.bitgesell.usd_24h_change.toFixed(1);
+		const quote = parseCoinPrice(coinInfo);
+		if ( ! quote) return;
+		coinPrice.price = quote.price;
+		coinPrice.change = quote.change === null ? null : quote.change.toFixed(1);
 		if (needConvertPrice()) convertPrice();
 	});
 
@@ -230,9 +232,18 @@ const needConvertPrice = () => {
 
 const humanAmountFormat = (amount) => {
 	let humanAmount = sb.toBitcoin(amount);
-	const needConvertPriceVal = needConvertPrice();
+	const needConvertPriceVal = needConvertPrice() &&
+			Number.isFinite(coinPrice.price) && coinPrice.price > 0;
 	if (needConvertPriceVal) humanAmount = (humanAmount * coinPrice.price).toFixed(2);
-	return `<span class="font-weight-bold ${needConvertPriceVal ? `text-${coinPrice.change > 0 ? 'success' : 'danger'}" title="24 Hour Change: ${coinPrice.change}%` : ''}">${humanAmount}</span> ${needConvertPriceVal ? 'USD' : 'BGL'}`;
+	let className = 'font-weight-bold';
+	let title = '';
+	if (needConvertPriceVal) {
+		className += ` text-${coinPrice.change === null ? 'secondary' :
+			coinPrice.change > 0 ? 'success' : 'danger'}`;
+		title = coinPrice.change === null ? '24 Hour Change unavailable' :
+			`24 Hour Change: ${coinPrice.change}%`;
+	}
+	return `<span class="${className}"${title ? ` title="${title}"` : ''}>${humanAmount}</span> ${needConvertPriceVal ? 'USD' : 'BGL'}`;
 };
 
 const copyToBuffer = ($select) => {
